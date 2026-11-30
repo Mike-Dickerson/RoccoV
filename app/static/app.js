@@ -73,6 +73,39 @@ document.querySelectorAll(".target-btn").forEach((btn) => {
   });
 });
 
+// Two-click reset: the first click arms it, a second click within 3s
+// wipes the conversation (no blocking confirm() dialog).
+const resetBtn = document.getElementById("reset-btn");
+let resetTimer = null;
+
+function disarmReset() {
+  clearTimeout(resetTimer);
+  resetTimer = null;
+  resetBtn.classList.remove("confirming");
+  resetBtn.textContent = "New prompt";
+}
+
+resetBtn.addEventListener("click", async () => {
+  if (!resetTimer) {
+    resetBtn.classList.add("confirming");
+    resetBtn.textContent = "Click again to clear";
+    resetTimer = setTimeout(disarmReset, 3000);
+    return;
+  }
+  disarmReset();
+  const result = await postJson("/reset", { method: "POST" });
+  if (!result.ok) {
+    addTurn("assistant", "⚠ " + (result.error || "Couldn't reset the conversation."));
+    return;
+  }
+  chatLog.replaceChildren();
+  renderText.textContent = "";
+  renderLabel.textContent = "";
+  renderBox.hidden = true;
+  messageBox.value = "";
+  messageBox.focus();
+});
+
 copyBtn.addEventListener("click", () => {
   navigator.clipboard.writeText(renderText.textContent);
   copyBtn.textContent = "Copied!";

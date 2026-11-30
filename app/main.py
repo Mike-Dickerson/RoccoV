@@ -147,6 +147,15 @@ def chat(request: Request, message: str = Form(...)):
     return JSONResponse(result)
 
 
+@app.post("/reset")
+def reset(request: Request):
+    """Start over: drop this session's conversation and last render."""
+    session_id = get_session_id(request)
+    CONVERSATIONS.pop(session_id, None)
+    LAST_RENDER.pop(session_id, None)
+    return JSONResponse({"ok": True})
+
+
 @app.post("/render/{target_key}")
 def trigger_render(request: Request, target_key: str):
     if not get_api_key():

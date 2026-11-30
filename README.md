@@ -153,9 +153,11 @@ blocking; next to settle are usability follow-ups:
 
 ## Project tracking
 
-This project uses ClaudeBrain (shared Postgres memory, see
-`G:\bScan\CLAUDE.md` for the full command reference). `brain.py` is copied
-into this repo root. Session #158 (2026-11-08) has the initial scoping
+This project was tracked with ClaudeBrain, a shared Postgres-backed memory
+system for Claude Code sessions. ClaudeBrain lives in its own repo
+([Mike-Dickerson/ClaudeBrain](https://github.com/Mike-Dickerson/ClaudeBrain)); its `brain.py` CLI is **not** included
+here, so install/clone ClaudeBrain separately to query the session log.
+RoccoV itself has no runtime dependency on it. Session #158 (2026-11-08) has the initial scoping
 decisions logged; Session #159 added the authorization requirement;
 Session #160 confirmed the FastAPI stack and LLM-driven/ROCCOV-template
 interview style; Session #161 corrected OAuth to an API-key gate, added
@@ -163,5 +165,6 @@ the LangChain target, and built + ran the app; Session #162 re-confirmed
 the API-key gate after user pushback; Session #163 fixed a silent-failure
 bug in error handling; Session #164 switched the LLM backend from
 Anthropic to OpenAI (billing — see above) and wired `.env`/`OPENAI_API_KEY`
-through docker-compose. Run `python brain.py search "rocco"` or
-`python brain.py recent 5` from this folder to pull them back up.
+through docker-compose. With ClaudeBrain set up, run
+`python brain.py search "rocco"` or `python brain.py recent 5` from its CLI
+folder to pull them back up.
